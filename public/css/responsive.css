@@ -1,0 +1,211 @@
+/* =========================================================
+   responsive.css — breakpoints ONLY.
+   This file loads AFTER style.css. Previously it also redefined
+   base rules (.contact-*, .chip, .stat-chips ...) at the bottom,
+   which silently overrode every mobile rule above them.
+   ========================================================= */
+
+/* ══ Tablet & mobile (≤ 991px) ══ */
+@media (max-width: 991.98px) {
+  :root { --header-h: 60px; }
+
+  /* ── mobile bar (now sticky inside the header, so no content hides under it) ── */
+  .rg-nav {
+    height: var(--header-h);
+    padding: 0 20px;
+  }
+  .rg-brand {
+    font-family: var(--second-family);
+    font-size: 1.4rem;
+    letter-spacing: 0.14em;
+    color: #e6e6e6;
+    user-select: none;
+  }
+
+  /* hamburger */
+  .rg-toggle {
+    position: relative;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 6px;
+  }
+  .rg-toggle span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: #e6e6e6;
+    border-radius: 2px;
+    transform-origin: center;
+    transition: transform 0.35s cubic-bezier(.77, 0, .18, 1), opacity 0.25s ease, width 0.3s ease, background .3s;
+  }
+  .rg-toggle:hover span:nth-child(2) { width: 18px; background: var(--accent); }
+  .rg-toggle.open span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+  .rg-toggle.open span:nth-child(2) { opacity: 0; width: 0; }
+  .rg-toggle.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+  /* drawer */
+  .rg-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 90px 32px 40px;
+    background:
+      radial-gradient(circle at 85% 12%, rgba(200,241,53,.14), transparent 45%),
+      radial-gradient(circle at 5% 95%, rgba(124,58,237,.18), transparent 45%),
+      #090909;
+    transform: translateX(100%);
+    visibility: hidden;                       /* links off-screen are no longer tab-focusable */
+    transition: transform 0.45s cubic-bezier(.77, 0, .18, 1), visibility 0s linear 0.45s;
+  }
+  .rg-drawer.open {
+    transform: translateX(0);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .rg-drawer-header {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: var(--header-h);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  /* close button: the old CSS expected 3 spans + an .open class, but the markup has 2 → it rendered a single line, no "X" */
+  .rg-close { position: relative; width: 44px; height: 44px; }
+  .rg-close span {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 28px; height: 3px;
+    background: #e6e6e6;
+    border-radius: 2px;
+    transition: transform .35s cubic-bezier(.77,0,.18,1), background .2s;
+  }
+  .rg-close span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); }
+  .rg-close span:nth-child(2) { transform: translate(-50%, -50%) rotate(-45deg); }
+  .rg-close:hover span { background: var(--accent); }
+  .rg-close:hover span:nth-child(1) { transform: translate(-50%, -50%) rotate(135deg); }
+  .rg-close:hover span:nth-child(2) { transform: translate(-50%, -50%) rotate(45deg); }
+
+  .rg-drawer nav { display: flex; flex-direction: column; gap: 6px; margin-block: auto; }
+  .rg-drawer nav a {
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+    font-family: var(--second-family);
+    font-size: clamp(2.8rem, 12vw, 4.4rem);
+    letter-spacing: 0.06em;
+    line-height: 1.02;
+    color: #cfcfcf;
+    opacity: 0;
+    transform: translateX(40px);
+    transition: color 0.2s;
+  }
+  .rg-drawer.open nav a { opacity: 1; transform: none; }
+  .rg-drawer.open nav a:nth-child(1) { transition: opacity .35s .15s ease, transform .4s .15s cubic-bezier(.22,1,.36,1), color .2s; }
+  .rg-drawer.open nav a:nth-child(2) { transition: opacity .35s .21s ease, transform .4s .21s cubic-bezier(.22,1,.36,1), color .2s; }
+  .rg-drawer.open nav a:nth-child(3) { transition: opacity .35s .27s ease, transform .4s .27s cubic-bezier(.22,1,.36,1), color .2s; }
+  .rg-drawer.open nav a:nth-child(4) { transition: opacity .35s .33s ease, transform .4s .33s cubic-bezier(.22,1,.36,1), color .2s; }
+  .rg-drawer.open nav a:nth-child(5) { transition: opacity .35s .39s ease, transform .4s .39s cubic-bezier(.22,1,.36,1), color .2s; }
+  .rg-drawer nav a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 0; height: 3px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  .rg-drawer nav a:hover,
+  .rg-drawer nav a.active { color: var(--accent); }
+  .rg-drawer nav a:hover::after,
+  .rg-drawer nav a.active::after { width: 100%; }
+
+  .rg-drawer-footer { padding-top: 32px; }
+  .rg-socials { display: flex; flex-wrap: wrap; gap: 14px 24px; }
+  .rg-socials a {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #bdbdbd;
+    padding: 6px 0;
+    transition: color 0.2s;
+  }
+  .rg-socials a:hover { color: var(--accent); }
+
+  /* ── hero ── */
+  #banner { padding: 40px 0 70px; }
+  .hero-visual { max-width: 340px; }
+  .bannerDescription { font-size: 1rem; }
+  .role-line { font-size: .95rem; }
+  .marquee { margin-top: 10px; }
+
+  /* ── sections ── */
+  #featProject { padding: 80px 0 40px; }
+  #expertise, .about-section, .testimonial-section { padding: 80px 0; }
+  .contact-section { padding: 80px 0 70px; }
+  #featProject .desc { margin-top: -16px; margin-bottom: 32px; }
+
+  /* projects */
+  .info-col { padding: 8px 22px 28px; }
+  .project-index { top: 6px; right: 18px; font-size: 3.6rem; }
+  .project-title { margin-bottom: 10px; }
+  .project-links { gap: 1.25rem !important; flex-wrap: wrap; }
+
+  /* about */
+  .about-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .v-rule { display: none; }
+
+  /* contact */
+  .contact-inner { grid-template-columns: minmax(0, 1fr); }
+  .contact-form { max-width: none; }
+}
+
+/* ══ Phones (≤ 575px) ══ */
+@media (max-width: 575.98px) {
+  .logoName { font-size: 26px; }
+
+  #banner { padding-top: 28px; }
+  .hero-visual { max-width: 280px; }
+  .float-chip { font-size: .68rem; padding: 7px 12px; }
+  .chip-a { left: -4%; }
+  .chip-b { right: -4%; }
+  .eyebrow { font-size: .64rem; letter-spacing: .1em; padding: 7px 13px; }
+  .btn-contact { padding: 14px 22px 14px 26px; font-size: .74rem; }
+
+  .marquee-group span { font-size: 1.3rem; padding-right: 1.6rem; }
+  .marquee-group span::after { margin-left: 1.6rem; }
+
+  .section-eyebrow { font-size: .68rem; letter-spacing: .16em; }
+  .section-title { margin-bottom: 28px; }
+
+  .exp-card { padding: 26px 22px; border-radius: 14px; }
+  .icon-box { width: 48px; height: 48px; font-size: 20px; margin-bottom: 18px; }
+  .card-heading { font-size: 17px; }
+  .card-desc { font-size: 13.5px; }
+  .tag { font-size: 11px; padding: 3px 10px; }
+
+  .about-label { font-size: clamp(3.4rem, 17vw, 5rem); }
+  .headline { font-size: 1.55rem; }
+  .body-text { max-width: 100%; font-size: .95rem; }
+  .chip { font-size: 11px; padding: 7px 14px; }
+
+  .testimonial-card { padding: 48px 22px 30px; border-radius: 18px; }
+  .quote-icon { font-size: 56px; top: 12px; left: 18px; }
+  .testimonial-text { font-size: 1rem; }
+  .testimonial-author { flex-direction: column; text-align: center; }
+  .author-info { text-align: center; }
+
+  .contact-heading { font-size: clamp(3.4rem, 19vw, 5rem); margin-bottom: 18px; }
+  .contact-info { font-size: .94rem; }
+  .social-icons { margin-top: 24px; }
+  .submit-btn { width: 100%; justify-content: center; font-size: 18px; }
+
+  .to-top { right: 14px; bottom: 14px; width: 44px; height: 44px; }
+}
